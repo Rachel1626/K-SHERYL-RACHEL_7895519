@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portal</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family: Arial, sans-serif; background:#f0f2f5; color:#333; }
+
+        .task-badge {
+            display: inline-block;
+            background: #4a7cff;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .task-desc {
+            display: inline;
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+        }
+
+        #welcomeBanner {
+            background-color: #4a7cff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+        }
+        .highlight {
+            background-color: yellow;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+        nav {
+            background: #333;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            padding: 5px 10px;
+        }
+        nav a:hover { background: #555; border-radius: 5px; }
+        section {
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: #fafafa;
+        }
+        section h2 { color: #333; margin-bottom: 15px; }
+        .gallery-img {
+            border: 3px solid #666;
+            border-radius: 8px;
+            width: 200px; height: 150px;
+            object-fit: cover;
+            transition: transform 0.2s;
+        }
+        .gallery-img:hover { transform: scale(1.05); border-color: #4a7cff; }
+        table { margin: 20px auto; }
+        td { padding: 15px; text-align: center; vertical-align: top; }
+        .caption { margin-top: 8px; font-weight: bold; color: #555; }
+        form {
+            max-width: 500px;
+            padding: 20px;
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+        form label { display: block; margin-top: 12px; font-weight: bold; }
+        form input, form select, form textarea {
+            width: 100%;
+            padding: 8px; margin-top: 4px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        form button {
+            margin-top: 15px; padding: 10px 25px;
+            background: #4a7cff; color: white;
+            border: none; border-radius: 6px;
+            cursor: pointer; font-weight: bold;
+        }
+        form button:hover { background: #3568e0; }
+        form output {
+            display: block; margin-top: 15px; padding: 10px;
+            background: #d4edda; border-radius: 6px;
+            text-align: center; font-weight: bold;
+        }
+        footer { text-align: center; color: #888; padding: 20px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#contact">Contact</a>
+        <a href="#register">Register</a>
+        <a href="#feedback">Feedback</a>
+        <a href="#video">Video</a>
+        <a href="#prefs">Preferences</a>
+        <a href="#geo">Nearby</a>
+        <a href="help.html" target="_blank">Help</a>
+    </nav>
+    <main>
+
+        <!-- Task 1: HTML5 Base Template -->
+        <section id="home">
+            <div><span class="task-badge">Task 1</span><p class="task-desc">HTML5 Base Template — DOCTYPE, lang, charset, semantic comments</p></div>
+            <div id="welcomeBanner" style="margin-top:15px;">
+                <h1>Welcome to the Local Community Portal</h1>
+                <p><span style="color: #ffd700; font-weight: bold;">Special Offer:</span> Join an event today and get a free pass!</p>
+            </div>
+        </section>
+
+        <!-- Task 2: Navigation and Linking -->
+        <section id="nav-task">
+            <h2><span class="task-badge">Task 2</span> Navigation &amp; Linking</h2>
+            <p class="task-desc">Nav with anchor links (#events, #contact) and external help link</p>
+            <p style="margin-top:10px;">Use the nav bar above to navigate between sections. The <a href="help.html" target="_blank">Help</a> link opens an external page.</p>
+        </section>
+
+        <!-- Task 3: Welcome Message with Styling and ID/Class -->
+        <section id="welcome">
+            <h2><span class="task-badge">Task 3</span> Welcome &amp; Styling</h2>
+            <p class="task-desc">ID (#welcomeBanner), class (.highlight), inline span styles</p>
+            <div id="welcomeBanner" style="margin-top:10px;">
+                <p><span style="color: #ffd700; font-weight: bold;">Special Offer:</span> Join an event today and get a free pass!</p>
+            </div>
+            <p class="highlight" style="margin-top:10px;">This is a .highlight class element</p>
+        </section>
+
+        <!-- Task 4: Image Gallery -->
+        <section id="events">
+            <h2><span class="task-badge">Task 4</span> Image Gallery</h2>
+            <p class="task-desc">Table layout 2x3, img with alt/title/border class, captions</p>
+            <table>
+                <tr>
+                    <td><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=200&h=150&fit=crop" alt="Community Picnic" title="Community Picnic 2025" class="gallery-img"><div class="caption">Community Picnic</div></td>
+                    <td><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=200&h=150&fit=crop" alt="Art Workshop" title="Art Workshop 2025" class="gallery-img"><div class="caption">Art Workshop</div></td>
+                    <td><img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=200&h=150&fit=crop" alt="Charity Run" title="Charity Run 2025" class="gallery-img"><div class="caption">Charity Run</div></td>
+                </tr>
+                <tr>
+                    <td><img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=200&h=150&fit=crop" alt="Book Fair" title="Book Fair 2025" class="gallery-img"><div class="caption">Book Fair</div></td>
+                    <td><img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=200&h=150&fit=crop" alt="Music Night" title="Music Night 2025" class="gallery-img"><div class="caption">Music Night</div></td>
+                    <td><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=200&h=150&fit=crop" alt="Food Festival" title="Food Festival 2025" class="gallery-img"><div class="caption">Food Festival</div></td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Task 5: Event Registration Form -->
+        <section id="register">
+            <h2><span class="task-badge">Task 5</span> Event Registration Form</h2>
+            <p class="task-desc">Input types, validation, placeholder, autofocus, output confirmation</p>
+            <form onsubmit="document.getElementById('confirmMsg').value = 'Thank you, ' + document.getElementById('name').value + '! You are registered.'; return false;">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" placeholder="Your full name" required autofocus>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                <label for="date">Event Date:</label>
+                <input type="date" id="date" name="date" required>
+                <label for="eventType">Event Type:</label>
+                <select id="eventType" name="eventType">
+                    <option value="Community Picnic">Community Picnic</option>
+                    <option value="Art Workshop">Art Workshop</option>
+                    <option value="Charity Run">Charity Run</option>
+                    <option value="Music Night">Music Night</option>
+                </select>
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" placeholder="Any special requests..." rows="4"></textarea>
+                <button type="submit">Register</button>
+                <output id="confirmMsg" name="confirmMsg"></output>
+            </form>
+        </section>
+
+        <!-- Task 6: Event Feedback with Events Handling -->
+        <section id="feedback">
+            <h2><span class="task-badge">Task 6</span> Event Feedback (Events Handling)</h2>
+            <p class="task-desc">onblur, onchange, onclick, ondblclick, onkeyup events</p>
+            <form>
+                <label for="phone">Phone Number:</label>
+                <input type="text" id="phone" name="phone" placeholder="123-456-7890" onblur="if(this.value && !/^\d{3}-\d{3}-\d{4}$/.test(this.value)) alert('Enter valid phone (e.g. 123-456-7890)')">
+
+                <label for="eventSelect">Select Event:</label>
+                <select id="eventSelect" onchange="document.getElementById('feeDisplay').textContent = 'Fee: $' + this.value">
+                    <option value="0">-- Choose --</option>
+                    <option value="10">Community Picnic - $10</option>
+                    <option value="15">Art Workshop - $15</option>
+                    <option value="20">Charity Run - $20</option>
+                    <option value="12">Music Night - $12</option>
+                </select>
+                <p id="feeDisplay" style="font-weight:bold;margin-top:5px;">Fee: $0</p>
+
+                <label for="feedbackMsg">Feedback:</label>
+                <textarea id="feedbackMsg" rows="4" placeholder="Share your experience..." onkeyup="document.getElementById('charCount').textContent = this.value.length + ' characters'"></textarea>
+                <p id="charCount" style="font-size:0.9em;color:#666;">0 characters</p>
+
+                <button type="button" onclick="alert('Feedback submitted! Thank you.')">Submit Feedback</button>
+            </form>
+
+            <h3 style="margin-top:25px;">Double-click an image to enlarge</h3>
+            <div style="display:flex;gap:15px;flex-wrap:wrap;margin-top:10px;">
+                <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=150&h=120&fit=crop" alt="Picnic" ondblclick="this.style.width=this.style.width==='300px'?'150px':'300px';this.style.height=this.style.height==='240px'?'120px':'240px'" style="border:2px solid #666;border-radius:8px;width:150px;height:120px;object-fit:cover;cursor:pointer;transition:0.3s">
+                <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=150&h=120&fit=crop" alt="Art" ondblclick="this.style.width=this.style.width==='300px'?'150px':'300px';this.style.height=this.style.height==='240px'?'120px':'240px'" style="border:2px solid #666;border-radius:8px;width:150px;height:120px;object-fit:cover;cursor:pointer;transition:0.3s">
+                <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=150&h=120&fit=crop" alt="Music" ondblclick="this.style.width=this.style.width==='300px'?'150px':'300px';this.style.height=this.style.height==='240px'?'120px':'240px'" style="border:2px solid #666;border-radius:8px;width:150px;height:120px;object-fit:cover;cursor:pointer;transition:0.3s">
+            </div>
+        </section>
+
+        <!-- Task 7: Video Invite with Media Events -->
+        <section id="video">
+            <h2><span class="task-badge">Task 7</span> Video Invite (Media Events)</h2>
+            <p class="task-desc">Video element with oncanplay message and onbeforeunload warning</p>
+            <video id="promoVideo" width="480" controls oncanplay="document.getElementById('videoStatus').textContent='Video ready to play!'" style="margin-top:10px;border-radius:8px;">
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+            <p id="videoStatus" style="font-weight:bold;margin-top:8px;color:#4a7cff;"></p>
+            <p style="margin-top:10px;font-size:0.9em;color:#666;">(Try leaving the page with unsaved form data — onbeforeunload will warn you)</p>
+            <script>
+                window.onbeforeunload = function(e) {
+                    var forms = document.querySelectorAll('form');
+                    for(var i = 0; i < forms.length; i++) {
+                        var inputs = forms[i].querySelectorAll('input, textarea, select');
+                        for(var j = 0; j < inputs.length; j++) {
+                            if(inputs[j].value && inputs[j].id !== 'phone' && inputs[j].id !== 'feedbackMsg') {
+                                e.preventDefault();
+                                e.returnValue = 'You have unsaved form data. Are you sure?';
+                                return e.returnValue;
+                            }
+                        }
+                    }
+                };
+            </script>
+        </section>
+
+        <!-- Task 8: Saving User Preferences -->
+        <section id="prefs">
+            <h2><span class="task-badge">Task 8</span> Saving User Preferences</h2>
+            <p class="task-desc">localStorage/sessionStorage — save, retrieve on reload, clear preferences</p>
+            <form>
+                <label for="prefEvent">Preferred Event Type:</label>
+                <select id="prefEvent" onchange="localStorage.setItem('prefEvent', this.value)">
+                    <option value="Community Picnic">Community Picnic</option>
+                    <option value="Art Workshop">Art Workshop</option>
+                    <option value="Charity Run">Charity Run</option>
+                    <option value="Music Night">Music Night</option>
+                </select>
+                <p style="margin-top:10px;font-size:0.9em;color:#666;">Your selection is saved in localStorage and will be pre-selected on reload.</p>
+                <button type="button" onclick="localStorage.clear(); sessionStorage.clear(); alert('All preferences cleared!'); document.getElementById('prefEvent').selectedIndex=0;">Clear Preferences</button>
+            </form>
+            <script>
+                var saved = localStorage.getItem('prefEvent');
+                if(saved) {
+                    var sel = document.getElementById('prefEvent');
+                    for(var i = 0; i < sel.options.length; i++) {
+                        if(sel.options[i].value === saved) { sel.selectedIndex = i; break; }
+                    }
+                }
+            </script>
+        </section>
+
+        <!-- Task 9: Geolocation for Event Mapping -->
+        <section id="geo">
+            <h2><span class="task-badge">Task 9</span> Geolocation for Event Mapping</h2>
+            <p class="task-desc">getCurrentPosition with high accuracy, error handling, coordinates display</p>
+            <button type="button" onclick="findNearby()" style="margin-top:10px;padding:12px 30px;background:#4a7cff;color:white;border:none;border-radius:6px;font-weight:bold;cursor:pointer;">Find Nearby Events</button>
+            <div id="geoResult" style="margin-top:15px;padding:15px;background:#fff;border:1px solid #ddd;border-radius:8px;min-height:60px;">
+                Click the button to find events near you.
+            </div>
+            <script>
+                function findNearby() {
+                    var result = document.getElementById('geoResult');
+                    result.innerHTML = 'Getting your location...';
+                    if(!navigator.geolocation) {
+                        result.innerHTML = 'Geolocation is not supported by your browser.';
+                        return;
+                    }
+                    navigator.geolocation.getCurrentPosition(
+                        function(pos) {
+                            result.innerHTML = '<strong>Location found!</strong><br>Latitude: ' + pos.coords.latitude + '<br>Longitude: ' + pos.coords.longitude + '<br>Accuracy: ' + pos.coords.accuracy + ' meters';
+                        },
+                        function(err) {
+                            if(err.code === 1) result.innerHTML = 'Error: Permission denied. Please allow location access.';
+                            else if(err.code === 2) result.innerHTML = 'Error: Position unavailable. Try again.';
+                            else if(err.code === 3) result.innerHTML = 'Error: Request timed out. Please try again.';
+                            else result.innerHTML = 'Error: ' + err.message;
+                        },
+                        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+                    );
+                }
+            </script>
+        </section>
+
+        <!-- Task 10: Debugging with Chrome DevTools -->
+        <section id="debug">
+            <h2><span class="task-badge">Task 10</span> Debugging with Chrome DevTools</h2>
+            <p class="task-desc">Console logs, breakpoints, Inspect Element for live style editing</p>
+            <p style="margin-top:10px;">Open <strong>Chrome DevTools</strong> (F12) to:</p>
+            <ul style="margin:10px 20px;line-height:1.8;">
+                <li><strong>Elements tab:</strong> Inspect and live-edit any element's styles</li>
+                <li><strong>Console tab:</strong> View logs from the script below</li>
+                <li><strong>Sources tab:</strong> Set breakpoints in the script and reload to watch variables</li>
+            </ul>
+            <button type="button" onclick="runDebugDemo()" style="padding:10px 20px;background:#4a7cff;color:white;border:none;border-radius:6px;cursor:pointer;font-weight:bold;">Run Debug Demo</button>
+            <script>
+                function runDebugDemo() {
+                    var x = 10;
+                    var y = 20;
+                    var sum = x + y;
+                    console.log('Debug: x =', x, 'y =', y, 'sum =', sum);
+                    var events = ['Picnic', 'Workshop', 'Run', 'Music Night'];
+                    for(var i = 0; i < events.length; i++) {
+                        console.log('Event ' + (i+1) + ': ' + events[i]);
+                    }
+                    document.getElementById('debugResult').textContent = 'Sum = ' + sum + ', Events loaded: ' + events.length;
+                }
+            </script>
+            <p id="debugResult" style="margin-top:10px;font-weight:bold;">Click the button to run and view console logs.</p>
+            <hr style="margin:15px 0;">
+            <h3>Add a breakpoint in Chrome DevTools:</h3>
+            <ol style="margin:10px 20px;line-height:1.8;">
+                <li>Open DevTools (<strong>F12</strong>) → <strong>Sources</strong> tab</li>
+                <li>Find this HTML file in the Page tree</li>
+                <li>Click the line number next to <code>var sum = x + y;</code> to set a breakpoint</li>
+                <li>Click "Run Debug Demo" above — execution will pause, and you can inspect variable values</li>
+            </ol>
+        </section>
+
+        <section id="contact">
+            <h2>Contact</h2>
+            <p>Contact us at <a href="mailto:info@communityportal.com">info@communityportal.com</a></p>
+        </section>
+
+    </main>
+    <footer>
+        <p>&copy; 2026 Community Portal</p>
+    </footer>
+</body>
+</html>

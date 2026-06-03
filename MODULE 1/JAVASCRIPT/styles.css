@@ -1,0 +1,483 @@
+/* ===== Universal Selector - Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== Body & Typography ===== */
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background-color: #f4f7fa;
+    background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+    background-repeat: repeat;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* ===== Header Styles ===== */
+#mainHeader {
+    background: linear-gradient(135deg, #007BFF, #0056b3);
+    padding: 15px 0;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+/* ===== Navigation Styles ===== */
+nav ul.nav-menu {
+    list-style-type: none;
+    list-style-position: inside;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+nav ul.nav-menu li {
+    padding: 5px 10px;
+    margin: 0 5px;
+}
+
+nav ul.nav-menu li a {
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    font-size: 1em;
+    padding: 8px 15px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+/* Link pseudo-classes */
+nav ul.nav-menu li a:link {
+    color: white;
+}
+
+nav ul.nav-menu li a:visited {
+    color: #d4e4ff;
+}
+
+nav ul.nav-menu li a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    text-decoration: underline;
+}
+
+nav ul.nav-menu li a:active {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+/* ===== Section Headers ===== */
+h2 {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.8em;
+    font-weight: 700;
+    color: #0056b3;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+    margin: 30px 0 20px;
+    padding: 15px;
+    background: linear-gradient(to right, #e9f2ff, #f4f7fa);
+    border-radius: 6px;
+}
+
+/* ===== Grouping Selector for h3, p ===== */
+h3, p {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+/* ===== ID Selector - Welcome Banner ===== */
+#welcomeBanner {
+    background-color: #007BFF;
+    border: 2px solid #0056b3;
+    outline: none;
+}
+
+/* ===== Class Selector - Event Card ===== */
+.eventCard {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.eventCard:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.eventCard h3 {
+    font-size: 1.3em;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.eventCard p {
+    color: #555;
+    font-size: 0.95em;
+}
+
+/* ===== Highlight Class ===== */
+.highlight {
+    background-color: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 8px 12px;
+    font-weight: 600;
+}
+
+/* ===== CTA Button ===== */
+.cta-button {
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1em;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #0056b3;
+}
+
+.cta-button.secondary {
+    background-color: #6c757d;
+}
+
+.cta-button.secondary:hover {
+    background-color: #5a6268;
+}
+
+/* ===== Event Grid Layout ===== */
+.event-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.event-grid > * {
+    flex: 1 1 280px;
+    max-width: 350px;
+}
+
+/* ===== Table Styles ===== */
+.gallery-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px auto;
+    text-align: center;
+}
+
+.gallery-table th,
+.gallery-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    background-color: white;
+}
+
+.gallery-table tr:nth-child(even) td {
+    background-color: #f8f9fa;
+}
+
+.gallery-table td figcaption {
+    margin-top: 6px;
+    font-size: 0.9em;
+    color: #555;
+}
+
+/* ===== Image Styles ===== */
+.gallery-img {
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    transition: transform 0.3s;
+    cursor: pointer;
+}
+
+.gallery-img.enlarged {
+    transform: scale(1.5);
+    z-index: 100;
+    position: relative;
+}
+
+/* ===== Form Styles ===== */
+form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+    font-family: inherit;
+    transition: outline 0.2s, border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: 2px solid #007BFF;
+    outline-offset: 2px;
+    border-color: #007BFF;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.form-output {
+    display: block;
+    margin: 15px 0;
+    padding: 12px;
+    border-radius: 4px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.error {
+    color: #dc3545;
+    font-size: 0.85em;
+    margin-top: 4px;
+}
+
+/* ===== Video Section ===== */
+#video-promo {
+    text-align: center;
+    margin: 30px 0;
+}
+
+#video-promo video {
+    max-width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+#videoStatus {
+    margin-top: 10px;
+    font-weight: 600;
+    color: #28a745;
+}
+
+/* ===== Bulletin / Multi-Column ===== */
+.bulletin-content {
+    column-count: 2;
+    column-gap: 30px;
+    column-rule: 1px solid gray;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.bulletin-content p {
+    margin-bottom: 15px;
+    text-align: justify;
+    text-transform: none;
+    letter-spacing: 0.3px;
+    line-height: 1.8;
+    break-inside: avoid;
+}
+
+/* ===== Visibility vs Display: none demo ===== */
+.hidden-visibility {
+    visibility: hidden;
+}
+.hidden-display {
+    display: none;
+}
+
+/* ===== Footer ===== */
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    background: #333;
+    color: white;
+    border-radius: 8px;
+}
+
+footer p {
+    margin: 0;
+    color: #ccc;
+}
+
+/* ===== Location Result ===== */
+#locationResult {
+    margin-top: 15px;
+    padding: 15px;
+    background: white;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+/* ===== Preferences Section ===== */
+#preferences {
+    text-align: center;
+}
+
+#preferences .form-group {
+    max-width: 400px;
+    margin: 0 auto 20px;
+}
+
+/* ===== Geolocation Section ===== */
+#geolocation {
+    text-align: center;
+}
+
+/* ===== Contact Section ===== */
+#contact address {
+    text-align: center;
+    font-style: normal;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#contact address p {
+    margin: 8px 0;
+}
+
+#contact address a {
+    color: #007BFF;
+}
+
+/* ===== Loading Spinner ===== */
+.spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #007BFF;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 0.8s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ===== Responsive Design - Media Queries ===== */
+
+/* Tablets and small screens */
+@media screen and (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    nav ul.nav-menu {
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+    }
+
+    nav ul.nav-menu li {
+        width: 100%;
+        text-align: center;
+    }
+
+    nav ul.nav-menu li a {
+        display: block;
+        padding: 10px;
+    }
+
+    .gallery-img {
+        width: 100%;
+        height: auto;
+        max-width: 150px;
+    }
+
+    .gallery-table td {
+        display: inline-block;
+        width: 48%;
+    }
+
+    h2 {
+        font-size: 1.3em;
+        letter-spacing: 0.5px;
+    }
+
+    .bulletin-content {
+        column-count: 1;
+    }
+
+    form {
+        padding: 20px;
+    }
+
+    .event-grid > * {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+
+    #video-promo video {
+        width: 100%;
+    }
+
+    #welcomeBanner h1 {
+        font-size: 1.5em;
+    }
+}
+
+/* Mobile phones */
+@media screen and (max-width: 480px) {
+    h2 {
+        font-size: 1.1em;
+    }
+
+    .gallery-table td {
+        width: 100%;
+    }
+
+    .gallery-img {
+        max-width: 100%;
+    }
+
+    .cta-button {
+        width: 100%;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+}

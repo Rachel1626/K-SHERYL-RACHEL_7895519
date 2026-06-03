@@ -1,0 +1,25 @@
+# Compiled class files
+*.class
+
+# JAR files
+*.jar
+
+# Module compilation output
+modules/mods/
+
+# IDE files
+.vscode/
+.idea/
+*.iml
+*.project
+*.classpath
+.settings/
+
+# OS files
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# Output files
+*.log
+*.txt

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Community Event Portal</title>
+
+  <!-- Internal CSS for inline/internal style examples -->
+  <style>
+    body {
+      background: #f4f7fa url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1600') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    #welcomeBanner {
+      background: linear-gradient(135deg, #0062cc, #0099ff);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .highlight {
+      background-color: #fff3cd;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-weight: bold;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== Navigation ===== -->
+  <nav>
+    <ul class="nav-menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="help.html" target="_blank">Help</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== Main Content ===== -->
+  <main>
+
+    <!-- Home Section -->
+    <section id="home">
+      <div id="welcomeBanner">
+        <h1 id="mainHeader">Welcome to the Local Community Event Portal</h1>
+        <p>Your one-stop hub for local events, services, and community connections.</p>
+        <p><span style="color: red; font-weight: bold; font-size: 1.2em;">&#9733; Special Offer: Register for 3 events and get a free community pass! &#9733;</span></p>
+      </div>
+
+      <!-- Multi-column News Article (CSS3 Columns) -->
+      <article class="news-article">
+        <h2 style="color: red;">Community Bulletin</h2>
+        <div class="multi-column">
+          <p>The annual Summer Festival is back! Join us on July 15th for a day filled with music, food, and family-friendly activities. This year's festival promises to be the biggest yet, with over 50 local vendors, three live music stages, and a dedicated children's zone with games and workshops.</p>
+          <p>Volunteers are needed for the Community Clean-Up Drive scheduled for next Saturday. Meet at City Hall at 8 AM. Gloves, bags, and refreshments will be provided. Students can earn community service hours. Sign up at the front desk or online through our portal.</p>
+          <p>The City Council invites all residents to the Town Hall Meeting on Thursday, June 20th at 7 PM. Topics include the new park development, road safety improvements, and the upcoming budget proposals. Childcare services will be available on-site. Light refreshments will be served.</p>
+          <p>New weekly farmers market starts June 10th at the Town Square! Fresh produce, local honey, artisan bread, and handmade crafts will be available every Saturday from 8 AM to 1 PM. EBT/SNAP benefits are accepted. Cooking demonstrations will be held at 10 AM each week.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events">
+      <h2>Upcoming Events</h2>
+
+      <!-- Event Cards -->
+      <div class="eventCard">
+        <h3>Summer Music Festival</h3>
+        <p>Date: July 15, 2026 | Location: Central Park</p>
+        <p class="highlight">Free entry for residents! Bring your family and friends.</p>
+      </div>
+      <div class="eventCard">
+        <h3>Community Clean-Up Drive</h3>
+        <p>Date: June 8, 2026 | Location: City Hall</p>
+        <p class="highlight">Volunteers get a free lunch and community service hours.</p>
+      </div>
+      <div class="eventCard">
+        <h3>Farmers Market</h3>
+        <p>Date: Every Saturday | Location: Town Square</p>
+        <p class="highlight">Fresh local produce every weekend!</p>
+      </div>
+
+      <!-- Image Gallery Table -->
+      <h3>Past Event Gallery</h3>
+      <table class="event-gallery">
+        <caption>Memories from our past community events</caption>
+        <tr>
+          <td><img src="https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?w=300" alt="Concert crowd at night" title="Summer Music Festival 2025" class="gallery-img" ondblclick="this.style.transform='scale(1.5)'; this.style.transition='transform 0.3s'" onmouseleave="this.style.transform='scale(1)'"></td>
+          <td><img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=300" alt="Volunteers cleaning park" title="Community Clean-Up 2025" class="gallery-img" ondblclick="this.style.transform='scale(1.5)'; this.style.transition='transform 0.3s'" onmouseleave="this.style.transform='scale(1)'"></td>
+          <td><img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=300" alt="Fresh vegetables at market" title="Farmers Market 2025" class="gallery-img" ondblclick="this.style.transform='scale(1.5)'; this.style.transition='transform 0.3s'" onmouseleave="this.style.transform='scale(1)'"></td>
+        </tr>
+        <tr>
+          <td><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=300" alt="Food festival" title="Food &amp; Culture Festival 2025" class="gallery-img" ondblclick="this.style.transform='scale(1.5)'; this.style.transition='transform 0.3s'" onmouseleave="this.style.transform='scale(1)'"></td>
+          <td><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=300" alt="Community gathering" title="Town Hall Meeting 2025" class="gallery-img" ondblclick="this.style.transform='scale(1.5)'; this.style.transition='transform 0.3s'" onmouseleave="this.style.transform='scale(1)'"></td>
+          <td><img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?w=300" alt="Art exhibition" title="Local Art Fair 2025" class="gallery-img" ondblclick="this.style.transform='scale(1.5)'; this.style.transition='transform 0.3s'" onmouseleave="this.style.transform='scale(1)'"></td>
+        </tr>
+      </table>
+
+      <!-- Event Registration Form -->
+      <h3>Event Registration</h3>
+      <form id="registrationForm" onsubmit="return handleRegistration(event)" class="styled-form">
+        <div>
+          <label for="fullname">Full Name:</label>
+          <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required autofocus>
+        </div>
+        <div>
+          <label for="email">Email Address:</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div>
+          <label for="phone">Phone Number:</label>
+          <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567" onblur="validatePhone(this)">
+        </div>
+        <div>
+          <label for="eventDate">Event Date:</label>
+          <input type="date" id="eventDate" name="eventDate" required>
+        </div>
+        <div>
+          <label for="eventType">Event Type:</label>
+          <select id="eventType" name="eventType" onchange="updateFee(this.value); savePreference(this.value);">
+            <option value="">-- Select an event --</option>
+            <option value="music" data-fee="Free">Music Festival (Free)</option>
+            <option value="cleanup" data-fee="Free">Clean-Up Drive (Free)</option>
+            <option value="market" data-fee="$5">Farmers Market ($5)</option>
+            <option value="food" data-fee="$10">Food Festival ($10)</option>
+            <option value="art" data-fee="$8">Art Fair ($8)</option>
+          </select>
+          <span id="feeDisplay">Fee: --</span>
+        </div>
+        <div>
+          <label for="message">Special Requests / Message:</label>
+          <textarea id="message" name="message" rows="4" placeholder="Any special requirements or questions..."></textarea>
+        </div>
+        <div>
+          <button type="submit" onclick="showConfirm(event)">Register for Event</button>
+          <button type="reset">Clear Form</button>
+          <button type="button" class="clear-prefs" onclick="clearPreferences()">Clear Preferences</button>
+        </div>
+        <output id="formOutput" style="display: block; margin-top: 10px; font-weight: bold;"></output>
+      </form>
+    </section>
+
+    <!-- Event Feedback Section -->
+    <section id="feedback">
+      <h2>Event Feedback</h2>
+      <form id="feedbackForm">
+        <div>
+          <label for="feedbackText">Your Feedback:</label>
+          <textarea id="feedbackText" rows="5" placeholder="Tell us about your experience..." onkeyup="countChars(this)"></textarea>
+          <span id="charCount">Characters: 0</span>
+        </div>
+        <div>
+          <label for="rating">Rating:</label>
+          <select id="rating" onchange="document.getElementById('ratingDisplay').textContent='Rating: '+this.value+' stars'">
+            <option value="5">5 - Excellent</option>
+            <option value="4">4 - Good</option>
+            <option value="3">3 - Average</option>
+            <option value="2">2 - Poor</option>
+            <option value="1">1 - Terrible</option>
+          </select>
+          <span id="ratingDisplay">Rating: 5 stars</span>
+        </div>
+      </form>
+    </section>
+
+    <!-- Video Section -->
+    <section id="video">
+      <h2>Event Promo Video</h2>
+      <video id="promoVideo" width="100%" controls oncanplay="document.getElementById('videoStatus').textContent='Video ready to play'; console.log('Video is ready to play');">
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <p id="videoStatus">Loading video...</p>
+    </section>
+
+    <!-- Geolocation Section -->
+    <section id="location">
+      <h2>Find Events Near You</h2>
+      <button onclick="findNearbyEvents()">Find Nearby Events</button>
+      <div id="locationResult"></div>
+    </section>
+
+    <!-- Visibility Demo Section -->
+    <section id="visibility-demo" style="margin: 30px 0; padding: 20px; background: white; border-radius: 8px;">
+      <h2>CSS Visibility Demo</h2>
+      <p>This <span style="visibility: hidden;">hidden text</span> uses <code>visibility: hidden</code> (still takes space).</p>
+      <p>This <span style="display: none;">hidden text</span> uses <code>display: none</code> (removed from flow).</p>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <p><strong>City Council Office</strong><br>
+      Email: <a href="mailto:events@cityportal.gov">events@cityportal.gov</a><br>
+      Phone: (555) 123-4567<br>
+      Address: 100 Main Street, City Hall, Room 200</p>
+      <p class="highlight">Office hours: Monday - Friday, 9 AM - 5 PM</p>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <p>&copy; 2026 Local Community Event Portal. All rights reserved.</p>
+    <p><a href="help.html" target="_blank">Help &amp; Support</a> | <a href="#home">Back to Top</a></p>
+  </footer>
+
+  <script>
+    console.log('Local Community Event Portal loaded successfully.');
+
+    // ===== Preference Saving (localStorage / sessionStorage) =====
+    function savePreference(value) {
+      if (value) {
+        localStorage.setItem('preferredEventType', value);
+        sessionStorage.setItem('lastSelected', value);
+        console.log('Preference saved:', value);
+      }
+    }
+
+    // Load saved preferences on page load
+    window.onload = function() {
+      var saved = localStorage.getItem('preferredEventType');
+      if (saved) {
+        var select = document.getElementById('eventType');
+        select.value = saved;
+        updateFee(saved);
+        console.log('Loaded saved preference:', saved);
+      }
+    };
+
+    function clearPreferences() {
+      localStorage.clear();
+      sessionStorage.clear();
+      document.getElementById('eventType').value = '';
+      document.getElementById('feeDisplay').textContent = 'Fee: --';
+      console.log('All preferences cleared');
+      alert('Preferences cleared successfully!');
+    }
+
+    // ===== Fee Display =====
+    function updateFee(value) {
+      var select = document.getElementById('eventType');
+      var fee = '--';
+      if (value) {
+        for (var i = 0; i < select.options.length; i++) {
+          if (select.options[i].value === value) {
+            fee = select.options[i].getAttribute('data-fee');
+            break;
+          }
+        }
+      }
+      document.getElementById('feeDisplay').textContent = 'Fee: ' + fee;
+    }
+
+    // ===== Phone Validation =====
+    function validatePhone(input) {
+      var pattern = /^\(\d{3}\)\s?\d{3}-\d{4}$/;
+      if (input.value && !pattern.test(input.value)) {
+        input.style.outline = '3px solid red';
+        input.setCustomValidity('Please enter a valid phone number: (555) 123-4567');
+        console.warn('Invalid phone number:', input.value);
+      } else {
+        input.style.outline = '3px solid green';
+        input.setCustomValidity('');
+      }
+    }
+
+    // ===== Registration Handler =====
+    function handleRegistration(e) {
+      e.preventDefault();
+      var name = document.getElementById('fullname').value;
+      var output = document.getElementById('formOutput');
+      output.textContent = 'Thank you, ' + name + '! Your registration has been submitted successfully.';
+      output.style.color = 'green';
+      console.log('Registration submitted for:', name);
+      return false;
+    }
+
+    function showConfirm(e) {
+      if (!document.getElementById('registrationForm').checkValidity()) {
+        return;
+      }
+      console.log('Register button clicked');
+    }
+
+    // ===== Character Counter =====
+    function countChars(textarea) {
+      document.getElementById('charCount').textContent = 'Characters: ' + textarea.value.length;
+      console.log('Feedback chars:', textarea.value.length);
+    }
+
+    // ===== Geolocation =====
+    function findNearbyEvents() {
+      var resultDiv = document.getElementById('locationResult');
+      resultDiv.innerHTML = 'Locating you...';
+
+      var options = {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 0
+      };
+
+      function success(pos) {
+        var lat = pos.coords.latitude;
+        var lng = pos.coords.longitude;
+        resultDiv.innerHTML = '<strong>Your Location:</strong><br>' +
+          'Latitude: ' + lat.toFixed(6) + '<br>' +
+          'Longitude: ' + lng.toFixed(6) + '<br>' +
+          '<em>Showing events within 10 miles of your location.</em>';
+        console.log('Geolocation success:', lat, lng);
+      }
+
+      function error(err) {
+        console.error('Geolocation error:', err);
+        switch (err.code) {
+          case err.PERMISSION_DENIED:
+            resultDiv.innerHTML = '<span style="color:red;">Location access denied. Please enable location services in your browser settings.</span>';
+            break;
+          case err.POSITION_UNAVAILABLE:
+            resultDiv.innerHTML = '<span style="color:red;">Location information is unavailable.</span>';
+            break;
+          case err.TIMEOUT:
+            resultDiv.innerHTML = '<span style="color:red;">Location request timed out. Please try again.</span>';
+            break;
+          default:
+            resultDiv.innerHTML = '<span style="color:red;">An unknown error occurred.</span>';
+        }
+      }
+
+      navigator.geolocation.getCurrentPosition(success, error, options);
+    }
+
+    // ===== Before Unload Warning =====
+    window.onbeforeunload = function(e) {
+      var form = document.getElementById('registrationForm');
+      if (form.fullname.value || form.email.value || form.message.value) {
+        e.preventDefault();
+        e.returnValue = 'You have unsaved form data. Are you sure you want to leave?';
+        return 'You have unsaved form data. Are you sure you want to leave?';
+      }
+    };
+
+    // Debug: breakpoint example
+    function debugExample() {
+      var x = 10;
+      var y = 20;
+      var z = x + y;
+      console.log('Debug sum:', z);
+      return z;
+    }
+    debugExample();
+  </script>
+
+</body>
+</html>

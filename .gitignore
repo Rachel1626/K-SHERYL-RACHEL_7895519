@@ -1,0 +1,33 @@
+# OS files
+Thumbs.db
+.DS_Store
+Desktop.ini
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+*.iml
+*.project
+*.classpath
+.settings/
+*.swp
+*.swo
+
+# Compiled Java classes
+*.class
+
+# JAR files
+*.jar
+
+# Java module compilation
+modules/mods/
+
+# Logs
+*.log
+
+# Environment
+.env
+
+# Output files
+*.txt

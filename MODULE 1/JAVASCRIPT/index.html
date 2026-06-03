@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Community Event Portal</title>
+
+    <!-- Internal CSS for embedded styles -->
+    <style>
+        body {
+            background-color: #f4f7fa;
+        }
+        #welcomeBanner {
+            background-color: #007BFF;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+        }
+    </style>
+
+    <!-- External stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header id="mainHeader">
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#registration">Register</a></li>
+                <li><a href="#feedback">Feedback</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="help.html" target="_blank">Help</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Home / Welcome Section -->
+        <section id="home">
+            <div id="welcomeBanner">
+                <h1 style="color: #fff; font-size: 2em;">Welcome to the Community Portal</h1>
+                <p>Your hub for local events, services, and community connections.</p>
+                <p><span style="color: #FFD700; font-weight: bold;">Special Offer:</span> Register for 3 events and get a free community pass!</p>
+            </div>
+            <p class="highlight">Stay connected with your neighborhood — discover events near you!</p>
+        </section>
+
+        <!-- Events Section -->
+        <section id="events">
+            <h2>Upcoming Events</h2>
+            <div id="eventList" class="event-grid"></div>
+        </section>
+
+        <!-- Image Gallery -->
+        <section id="gallery">
+            <h2>Past Event Gallery</h2>
+            <table class="gallery-table">
+                <tr>
+                    <td><img src="https://picsum.photos/200/150?random=1" alt="Community clean-up drive" title="Community Clean-Up Drive 2025" class="gallery-img" ondblclick="enlargeImage(this)"><figcaption class="highlight">Clean-Up Drive</figcaption></td>
+                    <td><img src="https://picsum.photos/200/150?random=2" alt="Annual food festival" title="Annual Food Festival 2025" class="gallery-img" ondblclick="enlargeImage(this)"><figcaption class="highlight">Food Festival</figcaption></td>
+                    <td><img src="https://picsum.photos/200/150?random=3" alt="Summer music concert" title="Summer Music Concert 2025" class="gallery-img" ondblclick="enlargeImage(this)"><figcaption class="highlight">Summer Concert</figcaption></td>
+                </tr>
+                <tr>
+                    <td><img src="https://picsum.photos/200/150?random=4" alt="Art and craft fair" title="Art & Craft Fair 2025" class="gallery-img" ondblclick="enlargeImage(this)"><figcaption class="highlight">Art & Craft Fair</figcaption></td>
+                    <td><img src="https://picsum.photos/200/150?random=5" alt="Charity marathon run" title="Charity Marathon 2025" class="gallery-img" ondblclick="enlargeImage(this)"><figcaption class="highlight">Charity Marathon</figcaption></td>
+                    <td><img src="https://picsum.photos/200/150?random=6" alt="Book reading club" title="Book Reading Club 2025" class="gallery-img" ondblclick="enlargeImage(this)"><figcaption class="highlight">Book Club</figcaption></td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Registration Form -->
+        <section id="registration">
+            <h2>Event Registration</h2>
+            <form id="regForm" onsubmit="handleRegistration(event)">
+                <div class="form-group">
+                    <label for="name">Full Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required autofocus>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="regDate">Event Date:</label>
+                    <input type="date" id="regDate" name="regDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventType">Event Type:</label>
+                    <select id="eventType" name="eventType" onchange="displayEventFee(this.value)">
+                        <option value="">-- Select --</option>
+                        <option value="music">Music Concert - $25</option>
+                        <option value="workshop">Workshop - $10</option>
+                        <option value="sports">Sports Event - $15</option>
+                        <option value="food">Food Festival - $20</option>
+                    </select>
+                    <p id="feeDisplay">Selected fee: $0</p>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message / Special Requests:</label>
+                    <textarea id="message" name="message" placeholder="Any special requirements..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number:</label>
+                    <input type="text" id="phone" name="phone" placeholder="123-456-7890" onblur="validatePhone(this)">
+                    <span id="phoneError" class="error"></span>
+                </div>
+                <output id="regOutput" class="form-output"></output>
+                <div class="form-actions">
+                    <button type="submit" class="cta-button" onclick="showConfirm()">Register</button>
+                    <button type="reset" class="cta-button secondary">Reset</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Feedback Section with Event Handling -->
+        <section id="feedback">
+            <h2>Event Feedback</h2>
+            <div class="form-group">
+                <label for="feedbackText">Share your thoughts on our events:</label>
+                <textarea id="feedbackText" rows="4" placeholder="Type your feedback here..." onkeydown="countChars(this)" onkeyup="countChars(this)"></textarea>
+                <p>Character count: <span id="charCount">0</span></p>
+            </div>
+            <div class="form-group">
+                <button class="cta-button" onclick="showFeedbackConfirm()">Submit Feedback</button>
+            </div>
+        </section>
+
+        <!-- Video Promo Section -->
+        <section id="video-promo">
+            <h2>Event Promo</h2>
+            <video id="promoVideo" width="480" controls oncanplay="showMessage('Video ready to play!')">
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <p id="videoStatus"></p>
+        </section>
+
+        <!-- User Preferences -->
+        <section id="preferences">
+            <h2>Your Preferences</h2>
+            <div class="form-group">
+                <label for="prefEventType">Preferred Event Type:</label>
+                <select id="prefEventType" onchange="savePreference(this.value)">
+                    <option value="">-- Select --</option>
+                    <option value="music">Music</option>
+                    <option value="workshop">Workshop</option>
+                    <option value="sports">Sports</option>
+                    <option value="food">Food</option>
+                </select>
+            </div>
+            <button class="cta-button secondary" onclick="clearPreferences()">Clear Preferences</button>
+        </section>
+
+        <!-- Geolocation -->
+        <section id="geolocation">
+            <h2>Find Nearby Events</h2>
+            <button class="cta-button" onclick="findNearbyEvents()">Find Nearby Events</button>
+            <div id="locationResult"></div>
+        </section>
+
+        <!-- Community Bulletin (Multi-column) -->
+        <section id="bulletin">
+            <h2>Community Bulletin</h2>
+            <div class="bulletin-content">
+                <p>The City Council is proud to announce the launch of the new Community Garden initiative. 
+                Volunteers are needed to help plant and maintain green spaces across the neighborhood. 
+                This is a wonderful opportunity to meet your neighbors and contribute to a greener future.</p>
+                <p>The annual Summer Festival will take place on August 15th at Riverside Park. 
+                Enjoy live music, food stalls, and family-friendly activities. Admission is free for all residents. 
+                Mark your calendars and bring your friends and family for a day of fun and celebration.</p>
+                <p>New this year — the Community Arts Program offers free workshops in painting, pottery, 
+                and photography for adults and children. Spaces are limited so register early to secure your spot. 
+                All materials are provided. Let your creativity shine and explore new artistic horizons with us.</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <address>
+                <p>City Council Office</p>
+                <p>123 Main Street, Springfield</p>
+                <p>Email: <a href="mailto:info@communityportal.com">info@communityportal.com</a></p>
+                <p>Phone: (555) 123-4567</p>
+            </address>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Local Community Event Portal. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+</body>
+</html>

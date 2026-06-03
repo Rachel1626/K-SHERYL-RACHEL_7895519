@@ -1,0 +1,459 @@
+/* ============================================================
+   LOCAL COMMUNITY EVENT PORTAL - Main Stylesheet
+   Contains: Universal Reset, Typography, Layout, Components,
+   Tables, Forms, Navigation, Media Queries
+   ============================================================ */
+
+/* ----- 1. Universal Reset ----- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ----- 2. Body & Global Styles ----- */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f7fa;
+  color: #333;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ----- 3. Typography ----- */
+h2 {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 2em;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 20px 0 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 3px solid #007BFF;
+  padding-bottom: 8px;
+}
+
+h3, p {
+  margin-bottom: 10px;
+  font-size: 1.1em;
+  text-align: left;
+}
+
+h3 {
+  font-weight: 600;
+  color: #34495e;
+}
+
+p {
+  line-height: 1.8;
+  letter-spacing: 0.3px;
+}
+
+/* ----- 4. Navigation ----- */
+nav {
+  background: linear-gradient(135deg, #2c3e50, #34495e);
+  padding: 15px 0;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.nav-menu {
+  list-style-type: none;
+  list-style-position: inside;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-menu li {
+  display: inline-block;
+  margin: 0 15px;
+  padding: 5px 0;
+}
+
+/* Link Styling */
+a:link {
+  color: #007BFF;
+  text-decoration: none;
+  font-weight: 500;
+}
+a:visited {
+  color: #6c757d;
+}
+a:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+a:active {
+  color: #ff6600;
+}
+
+.nav-menu a:link {
+  color: #ffffff;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+.nav-menu a:visited {
+  color: #e0e0e0;
+}
+.nav-menu a:hover {
+  background: rgba(255,255,255,0.15);
+  text-decoration: none;
+}
+.nav-menu a:active {
+  background: rgba(255,255,255,0.3);
+}
+
+/* ----- 5. ID Selector - Main Header ----- */
+#mainHeader {
+  font-size: 2.2em;
+  font-weight: 800;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* ----- 6. Class Selector - Event Cards ----- */
+.eventCard {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 15px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+.eventCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+/* ----- 7. Image Gallery Table ----- */
+.event-gallery {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  margin: 20px 0;
+}
+
+.event-gallery caption {
+  font-size: 1.1em;
+  font-weight: bold;
+  padding: 10px;
+  background: #e9ecef;
+  caption-side: top;
+}
+
+.event-gallery th,
+.event-gallery td {
+  border: 2px solid #dee2e6;
+  padding: 10px;
+  background-color: white;
+}
+
+.event-gallery tr:nth-child(even) td {
+  background-color: #f8f9fa;
+}
+
+.gallery-img {
+  border: 3px solid #007BFF;
+  border-radius: 6px;
+  width: 100%;
+  max-width: 280px;
+  height: 180px;
+  object-fit: cover;
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+
+/* ----- 8. Styled Form ----- */
+.styled-form {
+  max-width: 600px;
+  margin: 20px 0;
+  padding: 25px;
+  background: white;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.styled-form div {
+  margin-bottom: 15px;
+}
+
+.styled-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #495057;
+}
+
+.styled-form input,
+.styled-form select,
+.styled-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 1em;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.styled-form input:focus,
+.styled-form select:focus,
+.styled-form textarea:focus {
+  outline: 3px solid #007BFF;
+  border-color: #007BFF;
+  box-shadow: 0 0 0 3px rgba(0,123,255,0.15);
+}
+
+.styled-form button {
+  background: linear-gradient(135deg, #007BFF, #0056b3);
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 4px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin-right: 10px;
+}
+
+.styled-form button:hover {
+  background: linear-gradient(135deg, #0056b3, #003d80);
+}
+
+.styled-form button[type="reset"] {
+  background: linear-gradient(135deg, #6c757d, #495057);
+}
+
+.styled-form button[type="reset"]:hover {
+  background: linear-gradient(135deg, #495057, #343a40);
+}
+
+/* ----- 9. Multi-Column Layout for News Article ----- */
+.news-article {
+  margin: 30px 0;
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.multi-column {
+  column-count: 2;
+  column-gap: 30px;
+  column-rule: 1px solid gray;
+}
+
+.multi-column p {
+  margin-bottom: 15px;
+  text-align: justify;
+}
+
+/* ----- 10. Feedback Section ----- */
+#feedback {
+  margin: 30px 0;
+  padding: 20px;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+
+#feedbackText {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 1em;
+}
+
+#charCount,
+#ratingDisplay {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 4px 10px;
+  background: #e9ecef;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+/* ----- 11. Video Section ----- */
+#video {
+  margin: 30px 0;
+  padding: 20px;
+  background: #1a1a2e;
+  border-radius: 8px;
+  color: white;
+}
+
+#video h2 {
+  color: #fff;
+  border-bottom-color: #ffc107;
+}
+
+#videoStatus {
+  text-align: center;
+  font-style: italic;
+  color: #ffc107;
+}
+
+/* ----- 12. Location / Geolocation ----- */
+#location {
+  margin: 30px 0;
+  padding: 20px;
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+  border: 1px solid #a5d6a7;
+  border-radius: 8px;
+}
+
+#location button {
+  background: linear-gradient(135deg, #28a745, #1e7e34);
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 4px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+#location button:hover {
+  background: linear-gradient(135deg, #1e7e34, #145523);
+}
+
+#locationResult {
+  margin-top: 15px;
+  padding: 15px;
+  background: white;
+  border-radius: 4px;
+  border: 1px solid #a5d6a7;
+}
+
+/* ----- 13. Contact Section ----- */
+#contact {
+  margin: 30px 0;
+  padding: 25px;
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  border-radius: 8px;
+  border: 1px solid #90caf9;
+}
+
+/* ----- 14. Footer ----- */
+footer {
+  background: linear-gradient(135deg, #2c3e50, #1a252f);
+  color: white;
+  text-align: center;
+  padding: 25px;
+  margin-top: 30px;
+}
+
+footer a:link {
+  color: #ffc107;
+}
+footer a:visited {
+  color: #e0a800;
+}
+footer a:hover {
+  color: #fff;
+}
+
+/* ----- 15. Responsive Design - Media Queries ----- */
+
+/* Tablet and below */
+@media (max-width: 768px) {
+  nav {
+    padding: 10px 0;
+  }
+
+  .nav-menu li {
+    display: block;
+    margin: 8px 0;
+    text-align: center;
+  }
+
+  .nav-menu a:link {
+    display: block;
+    padding: 10px;
+  }
+
+  .multi-column {
+    column-count: 1;
+    column-gap: 0;
+    column-rule: none;
+  }
+
+  .event-gallery img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  h2 {
+    font-size: 1.5em;
+  }
+
+  .styled-form {
+    padding: 15px;
+  }
+
+  #mainHeader {
+    font-size: 1.5em;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+  .eventCard {
+    padding: 12px;
+    margin: 10px 0;
+  }
+
+  .styled-form input,
+  .styled-form select,
+  .styled-form textarea {
+    font-size: 16px; /* prevent zoom on iOS */
+  }
+
+  button {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .event-gallery td {
+    display: block;
+    width: 100%;
+  }
+
+  .gallery-img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* ----- 16. Utility: Clear Preferences Button ----- */
+.clear-prefs {
+  background: #dc3545;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 10px;
+}
+.clear-prefs:hover {
+  background: #c82333;
+}
+
+/* ----- 17. Visibility Demo ----- */
+.hidden-demo {
+  visibility: hidden;  /* hidden but takes space */
+}
+.none-demo {
+  display: none;  /* completely removed from flow */
+}

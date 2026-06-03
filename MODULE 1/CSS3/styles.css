@@ -1,0 +1,428 @@
+/* ===== CSS Exercise 3: Selectors Playground ===== */
+/* Universal selector - reset margin/padding */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Element selector - style all h2 */
+h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.8rem;
+  color: #2c3e50;
+  margin-bottom: 15px;
+}
+
+/* Grouping selector - style h3 and p together */
+h3, p {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+/* ===== CSS Exercise 4: Color & Background Styling ===== */
+body {
+  background-color: #f4f7fb; /* fallback color */
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f4f7fb" opacity="0.3"/><circle cx="50" cy="50" r="40" fill="%23e0e7ff" opacity="0.2"/></svg>');
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+}
+
+/* Gradient on section headers */
+section h2 {
+  background: linear-gradient(135deg, #2c3e50, #3498db);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+/* ===== CSS Exercise 1: Inline vs Internal vs External ===== */
+/* All reusable styles moved here (external) */
+
+/* ===== CSS Exercise 5: Typography ===== */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+#mainHeader {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-style: normal;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  line-height: 1.2;
+  color: #2c3e50;
+  margin: 20px 0;
+}
+
+.eventCard p {
+  text-align: justify;
+  text-transform: none;
+  letter-spacing: 0.5px;
+  line-height: 1.8;
+}
+
+/* ===== CSS Exercise 6: Link and List Styling ===== */
+/* Navigation list */
+nav ul {
+  list-style-type: none;
+  list-style-position: inside;
+  padding: 0;
+  margin: 0;
+}
+
+nav ul li {
+  display: inline-block;
+  margin: 0 10px;
+  padding: 5px 0;
+}
+
+/* Link pseudo-classes */
+a:link {
+  color: #3498db;
+  text-decoration: none;
+}
+
+a:visited {
+  color: #8e44ad;
+}
+
+a:hover {
+  color: #e74c3c;
+  text-decoration: underline;
+}
+
+a:active {
+  color: #2ecc71;
+}
+
+/* ===== CSS Exercise 7: Table Styling ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+}
+
+table, th, td {
+  border: 2px solid #bdc3c7;
+  padding: 12px;
+  text-align: center;
+}
+
+th {
+  background-color: #3498db;
+  color: white;
+  font-weight: 600;
+}
+
+td {
+  background-color: #fff;
+}
+
+/* Zebra striping */
+tr:nth-child(even) td {
+  background-color: #ecf0f1;
+}
+
+/* ===== CSS Exercise 8: Box Model & Layout Control ===== */
+.eventCard {
+  border: 2px solid #ddd;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Outline on focused form fields */
+input:focus, select:focus, textarea:focus {
+  outline: 3px solid #3498db;
+  outline-offset: 2px;
+  border-color: #2980b9;
+}
+
+/* visibility vs display demo */
+.hidden-visibility {
+  visibility: hidden;
+}
+
+.hidden-display {
+  display: none;
+}
+
+/* ===== CSS Exercise 9: Multiple Columns ===== */
+.news-article {
+  column-count: 2;
+  column-gap: 30px;
+  column-rule: 1px solid #bdc3c7;
+  margin: 20px 0;
+  padding: 15px;
+  background: white;
+  border-radius: 8px;
+}
+
+/* ===== ID Selector ===== */
+#welcomeBanner {
+  background-color: #2980b9;
+  color: white;
+  padding: 30px;
+  text-align: center;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+/* ===== Class Selectors ===== */
+.highlight {
+  background-color: #f1c40f;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.eventCard {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 15px 0;
+}
+
+/* Image styling */
+.event-img {
+  border: 3px solid #3498db;
+  border-radius: 6px;
+  width: 100%;
+  height: auto;
+  max-width: 250px;
+}
+
+/* Caption styling */
+.image-caption {
+  font-style: italic;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-top: 5px;
+}
+
+/* ===== Navigation styles ===== */
+nav {
+  background: #2c3e50;
+  padding: 15px 0;
+  text-align: center;
+}
+
+nav a {
+  color: white !important;
+  padding: 10px 20px;
+  font-weight: 500;
+}
+
+nav a:hover {
+  background: #3498db;
+  border-radius: 4px;
+  text-decoration: none !important;
+}
+
+/* ===== Form styling ===== */
+form {
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  max-width: 600px;
+  margin: 20px 0;
+}
+
+form label {
+  display: block;
+  margin: 10px 0 5px;
+  font-weight: 600;
+}
+
+form input, form select, form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: 'Poppins', sans-serif;
+}
+
+form textarea {
+  height: 100px;
+  resize: vertical;
+}
+
+.btn {
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 10px 5px 10px 0;
+}
+
+.btn:hover {
+  background: #2980b9;
+}
+
+.btn-danger {
+  background: #e74c3c;
+}
+
+.btn-danger:hover {
+  background: #c0392b;
+}
+
+output {
+  display: block;
+  margin: 15px 0;
+  padding: 15px;
+  background: #d4edda;
+  border: 1px solid #c3e6cb;
+  border-radius: 4px;
+  color: #155724;
+  font-weight: 600;
+}
+
+/* Gallery table layout */
+.gallery-table {
+  width: auto;
+  margin: 20px auto;
+}
+
+.gallery-table td {
+  border: none;
+  background: transparent;
+  padding: 10px;
+}
+
+.gallery-table tr:nth-child(even) td {
+  background: transparent;
+}
+
+/* ===== Footer ===== */
+footer {
+  background: #2c3e50;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+/* ===== Multi-column responsive adjustment ===== */
+@media (max-width: 600px) {
+  .news-article {
+    column-count: 1;
+  }
+}
+
+/* ===== Responsive Web Design with Media Queries ===== */
+/* CSS Exercise 10: Responsive Design */
+@media (max-width: 768px) {
+  nav ul li {
+    display: block;
+    margin: 5px 0;
+  }
+
+  nav a {
+    display: block;
+    padding: 12px;
+  }
+
+  .event-img {
+    max-width: 100%;
+  }
+
+  #mainHeader {
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  .container {
+    padding: 10px;
+  }
+
+  form {
+    max-width: 100%;
+  }
+
+  .gallery-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .gallery-table .event-img {
+    max-width: 100%;
+  }
+
+  /* Bonus: Flexbox for responsive layout */
+  .eventCard {
+    flex: 1 1 100%;
+  }
+}
+
+/* Bonus: Flexbox */
+.event-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.event-grid .eventCard {
+  flex: 1 1 calc(50% - 20px);
+  min-width: 280px;
+}
+
+/* Bonus: Grid layout for gallery */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.gallery-grid figure {
+  margin: 0;
+  text-align: center;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border: 3px solid #3498db;
+  border-radius: 6px;
+}
+
+/* Video container */
+.video-container {
+  margin: 20px 0;
+  text-align: center;
+}
+
+video {
+  max-width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+/* Coordinates display */
+#coords {
+  margin: 10px 0;
+  padding: 15px;
+  background: #e8f4f8;
+  border-radius: 6px;
+  font-family: monospace;
+}

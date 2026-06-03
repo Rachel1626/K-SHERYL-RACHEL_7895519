@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Community Event Portal</title>
+
+  <!-- Google Fonts import (CSS Exercise 5: Typography) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Internal / Embedded CSS (CSS Exercise 1: Inline vs Internal vs External) -->
+  <style>
+    body {
+      background-color: #f4f7fb; /* fallback for external CSS */
+    }
+    #welcomeBanner {
+      background-color: #2980b9;
+    }
+  </style>
+
+  <!-- External stylesheet (all reusable styles moved here) -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ==================== Navigation ==================== -->
+  <!-- HTML5 Exercise 2: Navigation and Linking -->
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="help.html" target="_blank">Help</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+
+    <!-- ==================== Main ==================== -->
+    <main>
+
+      <!-- Home Section -->
+      <section id="home">
+        <!-- HTML5 Exercise 3: Welcome Message with ID/Class -->
+        <div id="welcomeBanner">
+          <h1 id="mainHeader">Welcome to the Community Event Portal</h1>
+          <p>Your gateway to local events, services, and community connections.</p>
+          <!-- Inline style (CSS Exercise 1): red, bold span -->
+          <p><span style="color: red; font-weight: bold;">Special Offer:</span> Register for three events and get a <span class="highlight">free community pass</span>!</p>
+        </div>
+      </section>
+
+      <!-- Events Section -->
+      <section id="events">
+        <h2>Upcoming Events</h2>
+
+        <!-- HTML5 Exercise 9: Multiple Columns (news article) -->
+        <div class="news-article">
+          <h3>Community Bulletin</h3>
+          <p>The annual City Festival is back! Join us for a weekend of music, food, and activities for the whole family. This year we're featuring local artists, a farmers market, and a fireworks display. Don't miss the parade on Saturday morning at 10 AM starting from the town square.</p>
+          <p>Volunteers are needed for setup and cleanup shifts. Sign up at the registration desk or contact the community center. All volunteers receive a free event t-shirt and meal vouchers. We look forward to seeing you there!</p>
+        </div>
+
+        <!-- HTML5 Exercise 4: Image Gallery -->
+        <h3>Past Event Gallery</h3>
+        <table class="gallery-table">
+          <tr>
+            <td>
+              <figure>
+                <img src="https://picsum.photos/250/180?random=1" alt="Community picnic event" title="Summer Picnic 2024" class="event-img" ondblclick="enlargeImage(this)">
+                <figcaption class="image-caption">Summer Picnic 2024</figcaption>
+              </figure>
+            </td>
+            <td>
+              <figure>
+                <img src="https://picsum.photos/250/180?random=2" alt="Art festival exhibition" title="Art in the Park" class="event-img" ondblclick="enlargeImage(this)">
+                <figcaption class="image-caption">Art in the Park</figcaption>
+              </figure>
+            </td>
+            <td>
+              <figure>
+                <img src="https://picsum.photos/250/180?random=3" alt="Music concert crowd" title="Jazz Night" class="event-img" ondblclick="enlargeImage(this)">
+                <figcaption class="image-caption">Jazz Night</figcaption>
+              </figure>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <figure>
+                <img src="https://picsum.photos/250/180?random=4" alt="Food festival stalls" title="Food Fest 2024" class="event-img" ondblclick="enlargeImage(this)">
+                <figcaption class="image-caption">Food Fest 2024</figcaption>
+              </figure>
+            </td>
+            <td>
+              <figure>
+                <img src="https://picsum.photos/250/180?random=5" alt="Marathon runners" title="Charity Run" class="event-img" ondblclick="enlargeImage(this)">
+                <figcaption class="image-caption">Charity Run</figcaption>
+              </figure>
+            </td>
+            <td>
+              <figure>
+                <img src="https://picsum.photos/250/180?random=6" alt="Holiday market stalls" title="Winter Market" class="event-img" ondblclick="enlargeImage(this)">
+                <figcaption class="image-caption">Winter Market</figcaption>
+              </figure>
+            </td>
+          </tr>
+        </table>
+
+        <!-- HTML5 Exercise 5: Event Registration Form -->
+        <h2>Event Registration</h2>
+        <!-- onbeforeunload warns if leaving unfinished (HTML5 Exercise 7) -->
+        <form id="regForm" onbeforeunload="return warnLeave()">
+          <label for="name">Full Name:</label>
+          <input type="text" id="name" name="name" placeholder="Enter your full name" required autofocus>
+
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+          <label for="phone">Phone:</label>
+          <!-- HTML5 Exercise 6: onblur validation -->
+          <input type="tel" id="phone" name="phone" placeholder="123-456-7890" onblur="validatePhone(this)">
+
+          <label for="eventDate">Event Date:</label>
+          <input type="date" id="eventDate" name="eventDate">
+
+          <label for="eventType">Event Type:</label>
+          <!-- HTML5 Exercise 6: onchange to display fee -->
+          <select id="eventType" name="eventType" onchange="showFee(this)">
+            <option value="">-- Select --</option>
+            <option value="concert">Concert - $25</option>
+            <option value="workshop">Workshop - $15</option>
+            <option value="sports">Sports - $10</option>
+            <option value="family">Family Day - Free</option>
+          </select>
+          <p id="feeDisplay">Selected fee: --</p>
+
+          <label for="message">Message / Special Requests:</label>
+          <!-- HTML5 Exercise 6: key events for char count -->
+          <textarea id="message" name="message" placeholder="Any special requests..." onkeydown="countChars(this)"></textarea>
+          <p>Characters typed: <span id="charCount">0</span></p>
+
+          <!-- HTML5 Exercise 6: onclick confirmation -->
+          <input type="submit" value="Register" class="btn" onclick="return confirmRegistration(event)">
+
+          <!-- HTML5 Exercise 5: output element for confirmation -->
+          <output name="confirmMsg" id="confirmMsg"></output>
+        </form>
+
+        <!-- HTML5 Exercise 6: Event Feedback -->
+        <h2>Event Feedback</h2>
+        <form>
+          <label for="feedback">Share your feedback:</label>
+          <textarea id="feedback" placeholder="Tell us about your experience..." onkeyup="countFeedbackChars(this)"></textarea>
+          <p>Characters: <span id="feedbackCount">0</span></p>
+
+          <label for="feedbackRating">Rating:</label>
+          <select id="feedbackRating" onchange="showRating(this)">
+            <option value="">-- Rate us --</option>
+            <option value="5">Excellent</option>
+            <option value="4">Good</option>
+            <option value="3">Average</option>
+            <option value="2">Below Average</option>
+            <option value="1">Poor</option>
+          </select>
+          <p id="ratingDisplay"></p>
+        </form>
+
+        <!-- HTML5 Exercise 8: Saving User Preferences -->
+        <div class="eventCard">
+          <h3>Preferences</h3>
+          <p>Your preferred event type will be saved for next time.</p>
+          <label for="prefEventType">Preferred Event Type:</label>
+          <select id="prefEventType" onchange="savePreference(this)">
+            <option value="">-- Select --</option>
+            <option value="concert">Concert</option>
+            <option value="workshop">Workshop</option>
+            <option value="sports">Sports</option>
+            <option value="family">Family Day</option>
+          </select>
+          <button class="btn btn-danger" onclick="clearPreferences()">Clear Preferences</button>
+        </div>
+
+        <!-- HTML5 Exercise 9: Geolocation -->
+        <h2>Find Nearby Events</h2>
+        <button class="btn" onclick="findNearbyEvents()">Find Nearby Events</button>
+        <div id="coords"></div>
+
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact">
+        <h2>Contact Us</h2>
+        <p>City Council Community Center, 123 Main Street</p>
+        <p>Email: <a href="mailto:events@citycouncil.gov">events@citycouncil.gov</a></p>
+        <p>Phone: (555) 123-4567</p>
+
+        <!-- visibility vs display demo (CSS Exercise 8) -->
+        <div style="margin-top: 20px;">
+          <p><em>Debug note:</em> Use DevTools to toggle <code>.hidden-visibility</code> (still occupies space) vs <code>.hidden-display</code> (removed from flow).</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- HTML5 Exercise 7: Video Invite -->
+    <section>
+      <h2>Event Promo Video</h2>
+      <div class="video-container">
+        <video controls width="560" oncanplay="videoReady()">
+          <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <p id="videoStatus">Loading video...</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==================== Footer ==================== -->
+  <footer>
+    <p>&copy; 2025 Local City Council. All rights reserved. | Community Event Portal</p>
+    <p><a href="help.html" target="_blank" style="color: #3498db;">Help Center</a></p>
+  </footer>
+
+  <script>
+    // ============================================================
+    // HTML5 Exercise 6: Event Handling
+    // ============================================================
+
+    // onblur: validate phone number
+    function validatePhone(input) {
+      var pattern = /^\d{3}-\d{3}-\d{4}$/;
+      if (input.value && !pattern.test(input.value)) {
+        alert('Please enter a valid phone number (format: 123-456-7890)');
+        console.log('Phone validation failed for: ' + input.value);
+      } else if (input.value) {
+        console.log('Phone number valid: ' + input.value);
+      }
+    }
+
+    // onchange: display selected event fee
+    function showFee(select) {
+      var fees = {
+        'concert': 'Concert - $25',
+        'workshop': 'Workshop - $15',
+        'sports': 'Sports - $10',
+        'family': 'Family Day - Free'
+      };
+      var display = document.getElementById('feeDisplay');
+      if (select.value && fees[select.value]) {
+        display.textContent = 'Selected fee: ' + fees[select.value];
+      } else {
+        display.textContent = 'Selected fee: --';
+      }
+    }
+
+    // onclick: confirm registration
+    function confirmRegistration(event) {
+      var name = document.getElementById('name').value;
+      var email = document.getElementById('email').value;
+      if (!name || !email) {
+        alert('Please fill in all required fields.');
+        event.preventDefault();
+        return false;
+      }
+      var confirmed = confirm('Confirm registration for ' + name + '?');
+      if (confirmed) {
+        document.getElementById('confirmMsg').value = 'Thank you, ' + name + '! Your registration has been submitted successfully.';
+        console.log('Registration confirmed for: ' + name + ' (' + email + ')');
+      } else {
+        event.preventDefault();
+      }
+      return confirmed;
+    }
+
+    // ondblclick: enlarge image
+    function enlargeImage(img) {
+      if (img.style.transform === 'scale(1.5)') {
+        img.style.transform = 'scale(1)';
+        img.style.transition = 'transform 0.3s';
+      } else {
+        img.style.transform = 'scale(1.5)';
+        img.style.transition = 'transform 0.3s';
+        img.style.cursor = 'zoom-out';
+      }
+      console.log('Image enlarged: ' + img.alt);
+    }
+
+    // Key events: count chars in feedback textarea
+    function countChars(textarea) {
+      document.getElementById('charCount').textContent = textarea.value.length;
+    }
+
+    function countFeedbackChars(textarea) {
+      document.getElementById('feedbackCount').textContent = textarea.value.length;
+    }
+
+    // onchange on dropdown
+    function showRating(select) {
+      var ratings = {
+        '5': 'Excellent - Thank you!',
+        '4': 'Good - Glad you enjoyed it!',
+        '3': 'Average - We will improve.',
+        '2': 'Below Average - Sorry to hear that.',
+        '1': 'Poor - We will do better.'
+      };
+      document.getElementById('ratingDisplay').textContent = select.value ? ratings[select.value] : '';
+    }
+
+    // ============================================================
+    // HTML5 Exercise 7: Video and BeforeUnload Events
+    // ============================================================
+
+    function videoReady() {
+      document.getElementById('videoStatus').textContent = 'Video ready to play!';
+      console.log('Video can play event fired.');
+    }
+
+    function warnLeave() {
+      // onbeforeunload handler added directly to form
+    }
+
+    // Attach beforeunload warning to the registration form
+    document.addEventListener('DOMContentLoaded', function() {
+      var regForm = document.getElementById('regForm');
+      if (regForm) {
+        window.addEventListener('beforeunload', function(e) {
+          var name = document.getElementById('name').value;
+          var email = document.getElementById('email').value;
+          if (name || email) {
+            e.preventDefault();
+            e.returnValue = 'You have unsaved registration data. Are you sure you want to leave?';
+            console.log('Beforeunload triggered - user has unsaved data');
+          }
+        });
+      }
+    });
+
+    // ============================================================
+    // HTML5 Exercise 8: Saving User Preferences (localStorage)
+    // ============================================================
+
+    function savePreference(select) {
+      if (select.value) {
+        localStorage.setItem('preferredEventType', select.value);
+        console.log('Preference saved: ' + select.value);
+      }
+    }
+
+    // On load, retrieve and pre-select preference
+    document.addEventListener('DOMContentLoaded', function() {
+      var savedPref = localStorage.getItem('preferredEventType');
+      if (savedPref) {
+        var prefSelect = document.getElementById('prefEventType');
+        if (prefSelect) {
+          prefSelect.value = savedPref;
+          console.log('Preference restored: ' + savedPref);
+        }
+      }
+    });
+
+    function clearPreferences() {
+      localStorage.clear();
+      sessionStorage.clear();
+      document.getElementById('prefEventType').value = '';
+      alert('All preferences cleared!');
+      console.log('localStorage and sessionStorage cleared.');
+    }
+
+    // ============================================================
+    // HTML5 Exercise 9: Geolocation
+    // ============================================================
+
+    function findNearbyEvents() {
+      var coordsDiv = document.getElementById('coords');
+      coordsDiv.innerHTML = 'Locating you...';
+
+      if (!navigator.geolocation) {
+        coordsDiv.innerHTML = 'Geolocation is not supported by your browser.';
+        return;
+      }
+
+      var options = {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 0
+      };
+
+      navigator.geolocation.getCurrentPosition(
+        // Success callback
+        function(position) {
+          var lat = position.coords.latitude;
+          var lng = position.coords.longitude;
+          coordsDiv.innerHTML = '<strong>Your Location:</strong><br>' +
+            'Latitude: ' + lat.toFixed(6) + '<br>' +
+            'Longitude: ' + lng.toFixed(6) + '<br>' +
+            'Accuracy: ' + position.coords.accuracy.toFixed(1) + ' meters' +
+            '<br><br><em>Nearby events are being calculated...</em>';
+          console.log('Geolocation success: ' + lat + ', ' + lng);
+        },
+        // Error callback
+        function(error) {
+          var msg = '';
+          switch (error.code) {
+            case error.PERMISSION_DENIED:
+              msg = 'Permission denied. Please enable location access.';
+              break;
+            case error.POSITION_UNAVAILABLE:
+              msg = 'Location information is unavailable.';
+              break;
+            case error.TIMEOUT:
+              msg = 'The request to get your location timed out.';
+              break;
+            default:
+              msg = 'An unknown error occurred.';
+          }
+          coordsDiv.innerHTML = '<strong>Error:</strong> ' + msg;
+          console.log('Geolocation error: ' + msg);
+        },
+        options
+      );
+    }
+
+    // ============================================================
+    // HTML5 Exercise 10: Debugging - Console logs throughout
+    // Breakpoint example - set breakpoint here in DevTools
+    // ============================================================
+
+    console.log('=== Community Event Portal loaded ===');
+    console.log('All scripts initialized successfully.');
+
+    // Debug breakpoint hint: set a breakpoint on the line below
+    var portalVersion = '1.0.0';
+    console.log('Portal version: ' + portalVersion);
+  </script>
+
+</body>
+</html>
